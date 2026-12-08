@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteScout — Your companion in every city</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #fdf3d8; color: #22331a; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 22px 18px 40px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .back { font-size: 15px; color: #5c6e46; text-decoration: none; font-weight: bold; }
+  .bal { background: #22331a; color: #fdf3d8; border-radius: 999px; padding: 8px 16px; font-size: 14.5px; }
+  .bal b { color: #ffd23e; }
+  .hero { display: flex; gap: 20px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .worm { width: 168px; height: 168px; border-radius: 26px; border: 3px solid #7fb069; background: #fffbe9; }
+  .hero h1 { font-size: 44px; color: #2e5e1e; }
+  .hero h1 span { color: #e8a33d; }
+  .bubble { background: #fffbe9; border: 2.5px solid #7fb069; border-radius: 16px; padding: 13px 17px; font-size: 17.5px; margin-top: 10px; max-width: 520px; line-height: 1.45; }
+  .map { margin-top: 24px; background: #e9f5d8; border: 3px solid #7fb069; border-radius: 20px; height: 240px; position: relative; overflow: hidden; }
+  .road { position: absolute; background: #fffbe9; border-radius: 999px; }
+  .r1 { width: 130%; height: 26px; top: 96px; left: -10%; transform: rotate(-7deg); }
+  .r2 { width: 26px; height: 130%; top: -10%; left: 58%; transform: rotate(9deg); }
+  .pin { position: absolute; width: 30px; height: 30px; }
+  .pinlbl { position: absolute; background: #22331a; color: #fdf3d8; font-size: 12.5px; border-radius: 999px; padding: 3px 10px; }
+  .cats { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 22px; }
+  .cat { background: #fffbe9; border: 2.5px solid #7fb069; color: #2e5e1e; border-radius: 999px; padding: 9px 17px; font-size: 15.5px; font-weight: bold; }
+  .cat.hot { background: #ffd23e; border-color: #e8a33d; color: #22331a; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 22px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .hero h1 { font-size: 33px; } .worm { width: 120px; height: 120px; } }
+  .place { background: #fffbe9; border: 2.5px solid #d9e6c3; border-radius: 16px; padding: 16px; }
+  .place .nm { font-size: 19px; font-weight: bold; color: #22331a; }
+  .stars { color: #e8a33d; font-size: 15px; letter-spacing: 2px; }
+  .place .ds { font-size: 14.5px; color: #5c6e46; line-height: 1.45; margin-top: 5px; }
+  .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { font-size: 12.5px; border-radius: 999px; padding: 4px 10px; background: #e9f5d8; color: #2e5e1e; font-weight: bold; }
+  .tag.ver { background: #2e5e1e; color: #fdf3d8; }
+  .tag.bel { background: #ffd23e; color: #22331a; }
+  .prow { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; border-top: 1.5px dashed #d9e6c3; padding-top: 10px; }
+  .prow .dist { font-size: 14px; color: #5c6e46; }
+  .prow .tok { font-size: 16px; font-weight: bold; color: #22331a; }
+  .foot { text-align: center; margin-top: 30px; font-size: 14.5px; color: #5c6e46; line-height: 1.6; }
+  .foot b { color: #22331a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← The house</a>
+    <div class="bal">Balance: <b>2,000</b> tokens</div>
+  </div>
+
+  <div class="hero">
+    <img class="worm" src="worm-mascot.png" alt="The TasteScout worm">
+    <div>
+      <h1>Taste<span>Scout</span></h1>
+      <div class="bubble">"Where are we chasing flavor today? Every place below is <b>checked and qualified</b> — and ordered by <b>your taste</b>."</div>
+    </div>
+  </div>
+
+  <div class="map">
+    <div class="road r1"></div><div class="road r2"></div>
+    <svg class="pin" style="top:34px;left:12%;" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="#e63946"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+    <span class="pinlbl" style="top:66px;left:9%;">Bakery Row</span>
+    <svg class="pin" style="top:120px;left:44%;" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="#2e5e1e"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+    <span class="pinlbl" style="top:152px;left:40%;">Old Market</span>
+    <svg class="pin" style="top:52px;left:76%;" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="#e8a33d"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+    <span class="pinlbl" style="top:84px;left:72%;">River Steps</span>
+    <svg class="pin" style="top:168px;left:84%;" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="#7fb069"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+    <span class="pinlbl" style="top:200px;left:79%;">Night Stalls</span>
+  </div>
+
+  <div class="cats">
+    <span class="cat hot">Quick Food</span><span class="cat">Coffee</span><span class="cat">Bakeries</span><span class="cat">Markets</span><span class="cat">Romantic Dinner</span><span class="cat">Live Music</span><span class="cat">Dessert</span><span class="cat">Rooftop</span><span class="cat">Cheap Eats</span>
+  </div>
+
+  <div class="grid">
+    <div class="place">
+      <div class="nm">Croissant workshop by the canal</div>
+      <div class="stars">★★★★★</div>
+      <div class="ds">A tiny bakery where the morning class fills the street with butter and warm air.</div>
+      <div class="tags"><span class="tag ver">VERIFIED</span><span class="tag bel">BELOVED</span><span class="tag">Food</span></div>
+      <div class="prow"><span class="dist">0.4 mi · Open now</span><span class="tok">300 tok</span></div>
+    </div>
+    <div class="place">
+      <div class="nm">Old Market food hall</div>
+      <div class="stars">★★★★★</div>
+      <div class="ds">Forty stalls under one iron roof — the dish the whole city names first.</div>
+      <div class="tags"><span class="tag ver">VERIFIED</span><span class="tag bel">BELOVED</span><span class="tag">Markets</span></div>
+      <div class="prow"><span class="dist">0.9 mi · Open now</span><span class="tok">120 tok</span></div>
+    </div>
+    <div class="place">
+      <div class="nm">River Steps café</div>
+      <div class="stars">★★★★☆</div>
+      <div class="ds">Coffee on the stone steps at the hour before sunset. Quiet, golden, local.</div>
+      <div class="tags"><span class="tag ver">VERIFIED</span><span class="tag">Peaceful areas</span><span class="tag">Coffee</span></div>
+      <div class="prow"><span class="dist">1.3 mi · Open now</span><span class="tok">60 tok</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><b>TasteScout</b> — your companion in every city · Places grabbed and qualified the TasteScout way, then ordered by your taste.<br>
+  The worm is on the road — this same city base feeds the Traveler Planner.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteScout — Companion and Travel Planner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #faf6ee; color: #1c1a15; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 30px 18px 0; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .bal { background: #1c1a15; color: #faf6ee; border-radius: 999px; padding: 8px 16px; font-size: 14.5px; }
+  .bal b { color: #f0b95a; }
+  .signin { font-size: 15px; color: #554e40; }
+  .titleblock { min-height: 33vh; display: flex; flex-direction: column; justify-content: center; }
+  .bigtitle { text-align: center; font-size: 104px; font-weight: bold; letter-spacing: .5px; }
+  .bigtitle span { color: #b97f22; }
+  .subtitle { text-align: center; font-size: 29px; color: #554e40; margin-top: 10px; font-style: italic; }
+  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
+  @media (max-width: 820px) { .doors { grid-template-columns: 1fr; } .bigtitle { font-size: 58px; } .subtitle { font-size: 21px; } .titleblock { min-height: 26vh; } }
+  .door { background: #fffdf8; border: 2px solid #e6ddcb; border-radius: 18px; padding: 24px 22px 20px; }
+  .door h2 { font-size: 34px; }
+  .door h2 span { color: #b97f22; }
+  .door .what { font-size: 17px; color: #554e40; margin-top: 5px; line-height: 1.45; }
+  .innersq { border: 2px solid #d8cdb4; border-radius: 14px; padding: 15px 16px 9px; margin-top: 16px; }
+  .irow { display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed #e6ddcb; }
+  .irow:last-child { border-bottom: none; }
+  .ic { width: 26px; height: 26px; flex: none; margin-top: 1px; }
+  .irow .t { font-size: 16.5px; font-weight: bold; }
+  .irow .d { font-size: 14.5px; color: #554e40; line-height: 1.4; }
+  .door .bottom { margin-top: 16px; border-top: 1px solid #e6ddcb; padding-top: 12px; font-size: 15.5px; text-align: center; color: #1c1a15; }
+  .door .bottom b { color: #b97f22; }
+  .markwrap { text-align: center; }
+  .mark { width: 76%; border-radius: 12px; display: inline-block; }
+  .doorhead { display: flex; gap: 16px; align-items: center; }
+  .wormbtn { width: 104px; height: 104px; border-radius: 18px; flex: none; border: 2px solid #e6ddcb; }
+  .power { margin-top: 14px; text-align: center; font-size: 16.5px; letter-spacing: 1px; color: #554e40; }
+  .power b { color: #1c1a15; }
+  .taste { margin-top: 26px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; text-align: center; }
+  .taste .lbl { font-size: 13px; letter-spacing: 2px; color: #6d6455; }
+  .taste .txt { font-size: 15.5px; color: #554e40; }
+  .tastebtn { background: #1c1a15; color: #faf6ee; border-radius: 999px; padding: 9px 18px; font-size: 15px; font-weight: bold; text-decoration: none; }
+  .proof { background: #1c1a15; color: #faf6ee; border-radius: 18px; padding: 30px 30px 24px; margin-top: 34px; }
+  .proof h3 { font-size: 29px; }
+  .proof .sub { color: #b8b0a0; font-size: 16px; margin-top: 5px; }
+  .proofgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  @media (max-width: 820px) { .proofgrid { grid-template-columns: 1fr; } }
+  .card { background: #faf6ee; color: #1c1a15; border-radius: 12px; padding: 18px 18px 13px; }
+  .card .h { font-weight: bold; font-size: 17px; letter-spacing: 1px; }
+  .card .s { font-size: 13.5px; color: #6d6455; margin-bottom: 8px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px dashed #d8cdb4; font-size: 15.5px; }
+  .row b { white-space: nowrap; }
+  .green { color: #1d7a3a; font-weight: bold; }
+  .fineprint { margin-top: 18px; border-top: 1px solid #4a463c; padding-top: 13px; font-size: 14px; color: #d9d2c2; line-height: 1.55; text-align: center; }
+  .fineprint b { color: #f0b95a; }
+  .foot { text-align: center; padding: 30px 18px 36px; font-size: 15px; color: #6d6455; line-height: 1.7; }
+  .foot b { color: #1c1a15; }
+  .startbox { margin-top: 26px; background: #fffdf8; border: 2px solid #1c1a15; border-radius: 14px; padding: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .startbox .f { flex: 1 1 160px; }
+  .startbox label { font-size: 12px; letter-spacing: 2px; color: #6d6455; display: block; margin-bottom: 6px; }
+  .startbox input { width: 100%; padding: 11px 12px; border: 1.5px solid #d8cdb4; border-radius: 9px; font-family: inherit; font-size: 16px; background: #faf6ee; }
+  .startbox .go { background: #1c1a15; color: #faf6ee; border: none; border-radius: 10px; padding: 13px 24px; font-size: 16.5px; font-weight: bold; font-family: inherit; cursor: pointer; }
+  .startnote { text-align: center; font-size: 15px; color: #554e40; margin-top: 10px; font-style: italic; }
+  .how { margin-top: 34px; }
+  .how h3 { text-align: center; font-size: 27px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+  .step { text-align: center; padding: 0 8px; }
+  .step .n { width: 42px; height: 42px; border-radius: 50%; background: #e8a33d; color: #1c1a15; font-weight: bold; font-size: 19px; line-height: 42px; margin: 0 auto 10px; }
+  .step .t { font-weight: bold; font-size: 18px; }
+  .step .d { font-size: 15px; color: #554e40; margin-top: 5px; line-height: 1.5; }
+  a.doorlink { text-decoration: none; color: inherit; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="signin">Sign in · Create your profile</div>
+    <div class="bal">Balance: <b>2,000</b> tokens</div>
+  </div>
+
+  <div class="titleblock">
+    <div class="bigtitle">Taste<span>Scout</span></div>
+    <div class="subtitle">Companion and Travel Planner</div>
+  </div>
+
+  <div class="doors">
+    <a class="doorlink" href="tastescout.html"><div class="door">
+      <div class="doorhead">
+        <img class="wormbtn" src="worm-mascot.png" alt="The TasteScout worm — the flavor chaser">
+        <div>
+          <h2>Taste<span>Scout</span></h2>
+          <div class="what">Your companion in every city — the places around you, and the places you love.</div>
+        </div>
+      </div>
+      <div class="innersq">
+        <div class="irow">
+          <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="#e8a33d"/><circle cx="12" cy="10" r="2.6" fill="#1c1a15"/></svg>
+          <div><div class="t">Places, qualified</div><div class="d">Every place checked — real, open, and worth your time.</div></div>
+        </div>
+        <div class="irow">
+          <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 20s-8-4.7-8-10a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 20 10c0 5.3-8 10-8 10z" fill="#e8a33d"/></svg>
+          <div><div class="t">Matched to your taste</div><div class="d">Food, sport, folklore, artisan hands — your DNA picks the order.</div></div>
+        </div>
+        <div class="irow">
+          <svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e8a33d" stroke-width="2.4"/><path d="M12 7v5l3.5 2" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div><div class="t">Here, every day</div><div class="d">Not just for trips — your city companion, morning to night.</div></div>
+        </div>
+      </div>
+      <div class="bottom">Your companion in every city — <b>the places, qualified, matched to your taste.</b></div>
+    </div></a>
+
+    <a class="doorlink" href="whereup.html"><div class="door">
+      <div class="markwrap"><img class="mark" src="whereup-mark.png" alt="WhereUp — See any place live."></div>
+      <div class="what" style="margin-top:14px;">Your companion on the trip — a person in the place shows it to you live, before you pay for it.</div>
+      <div class="innersq">
+        <div class="irow">
+          <svg class="ic" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="13" height="12" rx="2.5" fill="#e8a33d"/><path d="M16 10.5l5-2.8v8.6l-5-2.8z" fill="#1c1a15"/></svg>
+          <div><div class="t">Live showings</div><div class="d">Hotels, beaches, streets — walked for you, questions answered live.</div></div>
+        </div>
+        <div class="irow">
+          <svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e8a33d" stroke-width="2.4"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#1c1a15"/></svg>
+          <div><div class="t">Price shown before you ask</div><div class="d">A hotel showing from $10 — against $299 to travel blind.</div></div>
+        </div>
+        <div class="irow">
+          <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 19V9a8 8 0 0 1 16 0v10" stroke="#e8a33d" stroke-width="2.4" stroke-linecap="round"/><path d="M4 19h16" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div><div class="t">Guides are users</div><div class="d">People already there — ask, they accept, you see it live.</div></div>
+        </div>
+      </div>
+      <div class="power">POWERED BY <b>TASTESCOUT TRAVELER PLANNER</b></div>
+      <div class="bottom">See any place live — <b>a person there shows it to you, before you pay.</b></div>
+    </div></a>
+  </div>
+
+  <div class="startbox">
+    <div class="f"><label>WHERE TO?</label><input value="Paris"></div>
+    <div class="f"><label>WHEN?</label><input value="May 14–16"></div>
+    <div class="f"><label>WHO'S GOING?</label><input value="2 travelers"></div>
+    <button class="go">Build my trip</button>
+  </div>
+  <div class="startnote">The Traveler Planner, at your desk — every part priced as you build it. Why pay monthly when you can pay when you need it — with a more accurate system, according to your likeness.</div>
+
+  <div class="taste">
+    <span class="lbl">CHOOSE YOUR TASTE</span>
+    <span class="txt">Food · Sport · Adventure · Peaceful areas · Streets · Folklore · Artisan items — set once, in your profile.</span>
+    <a class="tastebtn" href="taste.html">Set up my taste →</a>
+  </div>
+
+  <div class="proof">
+    <h3>Every part priced before you spend.</h3>
+    <div class="sub">A real day, priced the TasteScout way — worst case first, part by part.</div>
+    <div class="proofgrid">
+      <div class="card">
+        <div class="h">PARIS — Day 1</div>
+        <div class="s">Thursday, May 14 · 2 travelers</div>
+        <div class="row"><span>Croissant workshop by the canal</span><b>300 tok</b></div>
+        <div class="row"><span>Hotel Le Marais — see it live</span><b>1,000 tok</b></div>
+        <div class="row"><span>Places &amp; maps data for the day</span><b>90 tok</b></div>
+        <div class="row"><span>Museum voice guide — family of 6</span><b>150 tok</b></div>
+      </div>
+      <div class="card">
+        <div class="h">THE COST SCREEN</div>
+        <div class="s">Worst case, before you spend a cent.</div>
+        <div class="row"><span>Hotel showing — live · <span class="green">Saved $289</span></span><b>$10.00</b></div>
+        <div class="row"><span>Everything else on Day 1</span><b>$5.40</b></div>
+        <div class="row"><span><b>TOTAL — WORST CASE</b></span><b>$15.40</b></div>
+        <div class="row"><span>Balance after</span><b>460 tokens</b></div>
+      </div>
+    </div>
+    <div class="fineprint"><b>Prices are 99% accurate</b> for the places you will visit.<br>
+    Prices are subject to change — always check the place's own link. A link is generated for every place on your trip.</div>
+  </div>
+
+  <div class="how">
+    <h3>How the house works</h3>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Build your days</div><div class="d">The planner builds your trip around your taste, with checked facts and the worst-case cost on every part.</div></div>
+      <div class="step"><div class="n">2</div><div class="t">See the places live</div><div class="d">Ask a user in the place to show it to you — the hotel, the beach, the street — live, before you commit.</div></div>
+      <div class="step"><div class="n">3</div><div class="t">Travel with your companion</div><div class="d">The same plan rides in your pocket and walks the trip with you, hour by hour, voice by voice.</div></div>
+    </div>
+  </div>
+
+  <div class="foot"><b>TasteScout</b> — Companion and Travel Planner · <b>WhereUp</b> — Powered by TasteScout Traveler Planner<br>
+  Powered by the users — guides are users, everywhere.</div>
+</div>
+</body>
+</html>

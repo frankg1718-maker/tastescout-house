@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhereUp — See any place live</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #0d1020; color: #f2f0e9; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 22px 18px 40px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .back { font-size: 15px; color: #b9c0d8; text-decoration: none; font-weight: bold; }
+  .bal { background: #f2f0e9; color: #0d1020; border-radius: 999px; padding: 8px 16px; font-size: 14.5px; }
+  .bal b { color: #b97f22; }
+  .hero { text-align: center; margin-top: 30px; }
+  .hero img { width: 340px; max-width: 84%; border-radius: 14px; }
+  .hero .sub { font-size: 18.5px; color: #b9c0d8; margin-top: 14px; line-height: 1.5; }
+  .world { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-top: 30px; }
+  @media (max-width: 820px) { .world { grid-template-columns: repeat(2, 1fr); } }
+  .city { background: #171b31; border: 1.5px solid #2c3352; border-radius: 14px; padding: 16px; }
+  .city .nm { font-size: 20px; font-weight: bold; }
+  .city .ct { font-size: 14px; color: #b9c0d8; margin-top: 4px; line-height: 1.45; }
+  .city .ct b { color: #ffd23e; }
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 26px; }
+  @media (max-width: 820px) { .flow { grid-template-columns: 1fr; } }
+  .step { background: #171b31; border: 1.5px solid #2c3352; border-radius: 14px; padding: 17px; }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; background: #ffd23e; color: #0d1020; font-weight: bold; text-align: center; line-height: 34px; font-size: 16.5px; }
+  .step .t { font-size: 18px; font-weight: bold; margin-top: 10px; }
+  .step .d { font-size: 14.5px; color: #b9c0d8; margin-top: 5px; line-height: 1.5; }
+  .show { margin-top: 26px; background: #f2f0e9; color: #0d1020; border-radius: 16px; padding: 20px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .show .who { flex: 1 1 300px; }
+  .show .nm { font-size: 22px; font-weight: bold; }
+  .show .ds { font-size: 15.5px; color: #4a4f66; margin-top: 5px; line-height: 1.5; }
+  .show .price { text-align: center; }
+  .show .price .p { font-size: 30px; font-weight: bold; }
+  .show .price .s { font-size: 13.5px; color: #1d7a3a; font-weight: bold; }
+  .live { background: #e63946; color: #fff; border: none; border-radius: 999px; padding: 13px 26px; font-size: 16.5px; font-weight: bold; font-family: inherit; cursor: pointer; margin-top: 8px; }
+  .foot { text-align: center; margin-top: 30px; font-size: 14.5px; color: #b9c0d8; line-height: 1.65; }
+  .foot b { color: #ffd23e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← The house</a>
+    <div class="bal">Balance: <b>2,000</b> tokens</div>
+  </div>
+
+  <div class="hero">
+    <img src="whereup-mark.png" alt="WhereUp — See any place live — the pin">
+    <div class="sub">People are already there. Ask one of them to show you the place — live —<br>before you spend real money on it.</div>
+  </div>
+
+  <div class="world">
+    <div class="city"><div class="nm">Paris</div><div class="ct">Users there: <b>214</b> · hotels, museums, markets</div></div>
+    <div class="city"><div class="nm">Cusco</div><div class="ct">Users there: <b>96</b> · streets, ruins, artisan shops</div></div>
+    <div class="city"><div class="nm">New York</div><div class="ct">Users there: <b>388</b> · neighborhoods, food, folklore</div></div>
+    <div class="city"><div class="nm">Tokyo</div><div class="ct">Users there: <b>167</b> · stations, shrines, street food</div></div>
+  </div>
+
+  <div class="flow">
+    <div class="step"><div class="n">1</div><div class="t">Pick the place</div><div class="d">A hotel, a beach, a street, a market — from your plan, or anywhere on the map.</div></div>
+    <div class="step"><div class="n">2</div><div class="t">Ask a person there</div><div class="d">A user in the place accepts your showing. The price is shown before you ask — no surprises.</div></div>
+    <div class="step"><div class="n">3</div><div class="t">See it live</div><div class="d">They walk it for you on live video and answer your questions, voice by voice.</div></div>
+  </div>
+
+  <div class="show">
+    <div class="who">
+      <div class="nm">Hotel Le Marais — live showing</div>
+      <div class="ds">Claire, a user at the hotel, will walk the lobby, the room floor, and the street outside — and answer your questions as she goes.</div>
+    </div>
+    <div class="price">
+      <div class="p">$10.00</div>
+      <div class="s">Against $299 to travel blind</div>
+      <button class="live">● GO LIVE</button>
+    </div>
+  </div>
+
+  <div style="margin-top:38px;border-top:1.5px solid #2c3352;padding-top:26px;">
+    <div style="text-align:center;font-size:13px;letter-spacing:3px;color:#ffd23e;font-weight:bold;">THE TRAVEL DESK</div>
+    <div style="text-align:center;font-size:16px;color:#b9c0d8;margin-top:6px;">Worm Travel's tools, kept — because they work — now home in WhereUp.</div>
+  </div>
+
+  <div class="show" style="margin-top:22px;">
+    <div class="who">
+      <div class="nm">Where are you headed?</div>
+      <div class="ds">Your destination right now: <b>Peru</b>. Your taste travels with you — the same profile that runs your home ground shapes every stop here.</div>
+    </div>
+    <div class="price">
+      <div class="p" style="font-size:22px;">Travel tokens</div>
+      <div class="s" style="color:#4a4f66;">Balance: 1,000 tokens</div>
+    </div>
+  </div>
+
+  <div class="world" style="grid-template-columns:repeat(3,1fr);">
+    <div class="city"><div class="nm" style="font-size:17px;">Starter pack</div><div class="ct">300 tokens · <b>$2.99</b></div></div>
+    <div class="city"><div class="nm" style="font-size:17px;">Trip pack</div><div class="ct">700 tokens · <b>$6.99</b></div></div>
+    <div class="city"><div class="nm" style="font-size:17px;">Explorer pack</div><div class="ct">1,500 tokens · <b>$12.99</b></div></div>
+  </div>
+
+  <div class="flow">
+    <div class="step"><div class="t" style="margin-top:0;">Live scout — 8 tokens</div><div class="d">Top 3 near you, live world data, checked as it comes.</div></div>
+    <div class="step"><div class="t" style="margin-top:0;">Open a place — 6 tokens</div><div class="d">With reviews. A place's photos — 2 tokens.</div></div>
+    <div class="step"><div class="t" style="margin-top:0;">Tourist Road — 23 tokens</div><div class="d">A full validated day, built like a real itinerary.</div></div>
+  </div>
+
+  <div class="show">
+    <div class="who">
+      <div class="nm">Tourist Road — Peru</div>
+      <div class="ds">Not mapped here yet — <b>no tokens charged</b>. TasteScout doesn't have local spots mapped in Peru yet, so there is no honest road to build. The moment live place data arrives, your roads appear here.</div>
+    </div>
+    <div class="price">
+      <div class="p">23</div>
+      <div class="s" style="color:#4a4f66;">tokens, when mapped</div>
+      <button class="live" style="background:#2c3352;">BUILD MY TOURIST ROAD</button>
+    </div>
+  </div>
+
+  <div class="show" style="background:#171b31;color:#f2f0e9;border:1.5px solid #2c3352;">
+    <div class="who">
+      <div class="nm">Travel Memories</div>
+      <div class="ds" style="color:#b9c0d8;">No memories yet. After a trip — or right in the middle of one — add the places you don't want to forget, and they'll wait for you here.</div>
+    </div>
+  </div>
+
+  <div class="foot"><b>WhereUp</b> — Powered by TasteScout Traveler Planner · Guides are users, everywhere.<br>
+  Showings are priced before you ask, and paid in tokens — the same wallet as the whole house.<br>
+  Travel runs on prepaid tokens — the meter can only ever spend what you put in, never a surprise bill.</div>
+</div>
+</body>
+</html>

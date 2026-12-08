@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteScout App — Home</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #e8e2d2; color: #1c1a15; }
+  .phone { max-width: 420px; margin: 0 auto; background: #faf6ee; min-height: 100vh; padding: 18px 16px 96px; position: relative; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .bal { background: #1c1a15; color: #faf6ee; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; }
+  .bal b { color: #f0b95a; }
+  .gps { font-size: 13px; color: #6d6455; }
+  .title { text-align: center; font-size: 44px; font-weight: bold; margin-top: 20px; }
+  .title span { color: #b97f22; }
+  .subtitle { text-align: center; font-size: 16.5px; font-style: italic; color: #554e40; margin-top: 3px; }
+  .hello { display: flex; gap: 12px; align-items: center; background: #fdf3d8; border: 2px solid #7fb069; border-radius: 16px; padding: 12px 14px; margin-top: 20px; }
+  .hello img { width: 62px; height: 62px; border-radius: 14px; }
+  .hello .t { font-size: 16px; line-height: 1.45; color: #22331a; }
+  .door { display: block; text-decoration: none; color: inherit; background: #fffdf8; border: 2px solid #e6ddcb; border-radius: 16px; padding: 16px; margin-top: 14px; }
+  .door .k { font-size: 11.5px; letter-spacing: 2px; color: #b97f22; font-weight: bold; }
+  .door h3 { font-size: 23px; margin-top: 3px; }
+  .door h3 span { color: #b97f22; }
+  .door .d { font-size: 14.5px; color: #554e40; margin-top: 4px; line-height: 1.45; }
+  .door .bottom { margin-top: 10px; border-top: 1px solid #e6ddcb; padding-top: 9px; font-size: 13.5px; text-align: center; }
+  .door .bottom b { color: #b97f22; }
+  .door img.mark { width: 62%; display: block; margin: 2px auto 8px; border-radius: 10px; }
+  .door .power { text-align: center; font-size: 12px; letter-spacing: 1px; color: #554e40; margin-top: 8px; }
+  .door .power b { color: #1c1a15; }
+  .trip { background: #1c1a15; color: #faf6ee; border-radius: 16px; padding: 16px; margin-top: 14px; }
+  .trip .h { font-size: 16.5px; font-weight: bold; }
+  .trip .s { font-size: 13px; color: #b8b0a0; margin-top: 2px; }
+  .trip .row { display: flex; justify-content: space-between; font-size: 14.5px; padding: 7px 0 0; }
+  .trip .row b { color: #f0b95a; }
+  .tabbar { position: absolute; bottom: 0; left: 0; width: 100%; background: #1c1a15; display: flex; border-radius: 14px 14px 0 0; }
+  .tabbar a { flex: 1; text-align: center; color: #b8b0a0; text-decoration: none; font-size: 12px; padding: 11px 2px 13px; line-height: 1.5; }
+  .tabbar a .ic { display: block; margin: 0 auto 2px; width: 21px; height: 21px; }
+  .tabbar a.on { color: #f0b95a; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <div class="gps">● GPS · Yonkers, NY</div>
+    <div class="bal">Balance: <b>2,000</b> tokens</div>
+  </div>
+
+  <div class="title">Taste<span>Scout</span></div>
+  <div class="subtitle">Companion and Travel Planner</div>
+
+  <div class="hello">
+    <img src="worm-mascot.png" alt="The worm">
+    <div class="t">"Morning! Around you today: <b>14 qualified places</b> match your taste. One is beloved."</div>
+  </div>
+
+  <a class="door" href="tastescout.html">
+    <div class="k">EVERY CITY · EVERY DAY</div>
+    <h3>Taste<span>Scout</span></h3>
+    <div class="d">The places around you — grabbed, qualified, and ordered by your taste. Checked today.</div>
+    <div class="bottom">Your companion in every city — <b>the places, qualified, matched to your taste.</b></div>
+  </a>
+
+  <a class="door" href="whereup.html">
+    <img class="mark" src="whereup-mark.png" alt="WhereUp — See any place live.">
+    <div class="d" style="text-align:center;">Your companion on the trip — a person in the place shows it to you live, before you pay.</div>
+    <div class="power">POWERED BY <b>TASTESCOUT TRAVELER PLANNER</b></div>
+    <div class="bottom">See any place live — <b>a person there shows it to you, before you pay.</b></div>
+  </a>
+
+  <div class="trip">
+    <div class="h">Your trip — Paris, Day 1 of 3</div>
+    <div class="s">The companion holds it, hour by hour.</div>
+    <div class="row"><span>Next: Croissant workshop · 9:00 AM</span><b>300 tok</b></div>
+    <div class="row"><span>Worst case today</span><b>$15.40</b></div>
+    <div class="row"><span>Balance after</span><b>460 tokens</b></div>
+  </div>
+
+  <div class="tabbar">
+    <a class="on" href="app-home.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="#f0b95a"/></svg>Home</a>
+    <a href="tastescout.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="#b8b0a0"/><circle cx="12" cy="10" r="2.6" fill="#1c1a15"/></svg>TasteScout</a>
+    <a href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#b8b0a0" stroke-width="2"/><path d="M3 10h18" stroke="#b8b0a0" stroke-width="2"/></svg>Traveler</a>
+    <a href="whereup.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="#b8b0a0"/><path d="M10 8.2l5 2.8-5 2.8z" fill="#1c1a15"/></svg>WhereUp</a>
+    <a href="taste.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#b8b0a0"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" fill="#b8b0a0"/></svg>My Taste</a>
+  </div>
+</div>
+</body>
+</html>
