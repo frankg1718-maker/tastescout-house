@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteScout — My Profile</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #faf6ee; color: #1c1a15; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 18px 46px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .back { font-size: 15.5px; color: #5c6e46; text-decoration: none; font-weight: bold; }
+  .bal { background: #1c1a15; color: #faf6ee; border-radius: 999px; padding: 8px 16px; font-size: 14.5px; }
+  .bal b { color: #f0b95a; }
+  h1 { font-size: 40px; text-align: center; margin-top: 30px; }
+  .sub { text-align: center; font-size: 17.5px; color: #554e40; margin-top: 10px; line-height: 1.55; }
+  .part { background: #fffdf8; border: 2px solid #e6ddcb; border-radius: 18px; padding: 24px 24px 10px; margin-top: 26px; }
+  .part.dark { background: #14161f; border-color: #14161f; color: #f2f0e9; }
+  .ph { display: flex; align-items: center; gap: 14px; }
+  .ph img { width: 52px; height: 52px; border-radius: 12px; }
+  .ph .pin { width: 52px; height: 52px; border-radius: 12px; background: #0d0f1a; display: flex; align-items: center; justify-content: center; }
+  .ph .t { font-size: 23px; font-weight: bold; }
+  .ph .s { font-size: 14.5px; color: #6d6455; margin-top: 2px; }
+  .part.dark .ph .s { color: #9aa3c0; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 2px; border-top: 1px dashed #e0d5bd; }
+  .part.dark .row { border-top-color: #2c3352; }
+  .row .k { font-size: 16.5px; font-weight: bold; }
+  .row .v { font-size: 14.5px; color: #554e40; margin-top: 2px; }
+  .part.dark .row .v { color: #b9c0d8; }
+  .chip { flex: none; font-size: 13px; font-weight: bold; border-radius: 999px; padding: 6px 13px; background: #eef3e2; color: #49612f; border: 1.5px solid #c9d8ae; }
+  .chip.fill { background: #fdf3df; color: #8a5f14; border-color: #e8c987; }
+  .part.dark .chip { background: #1d3a24; color: #a8e6b0; border-color: #2f5a38; }
+  .part.dark .chip.fill { background: #3a2f14; color: #ffd23e; border-color: #6b5518; }
+  .row a { text-decoration: none; }
+  .note { margin-top: 14px; font-size: 14.5px; color: #6d6455; line-height: 1.55; }
+  .part.dark .note { color: #9aa3c0; }
+  .foot { margin-top: 30px; text-align: center; font-size: 15px; color: #6d6455; line-height: 1.6; }
+  .foot b { color: #1c1a15; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← The house</a>
+    <div class="bal">Balance: <b>2,000</b> tokens</div>
+  </div>
+
+  <h1>My Profile</h1>
+  <div class="sub"><b>One profile for the whole house.</b> What you fill here serves both of your companions —<br>fill it once, and both of them know you.</div>
+
+  <div class="part">
+    <div class="ph">
+      <img src="worm-mascot.png" alt="The TasteScout worm">
+      <div>
+        <div class="t">For TasteScout</div>
+        <div class="s">Your city companion — this side has more to fill, because it walks your everyday life.</div>
+      </div>
+    </div>
+    <div class="row"><div><div class="k">My taste</div><div class="v">The 12 strands — food, sport, adventure, folklore, artisan items…</div></div><a href="taste.html"><span class="chip fill">Fill →</span></a></div>
+    <div class="row"><div><div class="k">Home ground</div><div class="v">Yonkers, NY</div></div><span class="chip">Set</span></div>
+    <div class="row"><div><div class="k">My radius</div><div class="v">How far the worm scouts for you — 5 km</div></div><span class="chip">Set</span></div>
+    <div class="row"><div><div class="k">Places I love</div><div class="v">Your favorites — the worm learns from every one.</div></div><span class="chip fill">To fill</span></div>
+    <div class="row"><div><div class="k">My daily brief</div><div class="v">The morning word on your ground — 7:00 AM</div></div><span class="chip fill">To fill</span></div>
+    <div class="row"><div><div class="k">Loved ones</div><div class="v">The people whose taste rides with yours.</div></div><span class="chip fill">To fill</span></div>
+    <div class="note">TasteScout asks more because it is with you every day — every answer makes the next place it finds you a better one.</div>
+  </div>
+
+  <div class="part dark">
+    <div class="ph">
+      <div class="pin"><img src="whereup-mark.png" alt="WhereUp" style="width:44px;height:44px;border-radius:8px;"></div>
+      <div>
+        <div class="t">For WhereUp</div>
+        <div class="s">Your traveler companion — its own things to fill, on the same profile.</div>
+      </div>
+    </div>
+    <div class="row"><div><div class="k">My travel pace</div><div class="v">Relaxed — mornings slow, evenings long.</div></div><span class="chip">Set</span></div>
+    <div class="row"><div><div class="k">Who travels with me</div><div class="v">Family — up to 6 together on one guided call.</div></div><span class="chip fill">To fill</span></div>
+    <div class="row"><div><div class="k">Home base for trips</div><div class="v">New York — trips start and end here.</div></div><span class="chip">Set</span></div>
+    <div class="row"><div><div class="k">Languages I speak</div><div class="v">English · Spanish — guides can answer me in mine.</div></div><span class="chip">Set</span></div>
+    <div class="row"><div><div class="k">My token wallet</div><div class="v">One wallet for the whole house — plans, showings, travel.</div></div><span class="chip">2,000</span></div>
+    <div class="note">Your taste above travels with you — WhereUp reads the same profile, so a trip is built around the same person TasteScout knows at home.</div>
+  </div>
+
+  <div class="foot"><b>One profile. Two companions.</b><br>Your taste is yours — never shared, never sold.</div>
+</div>
+<style>.hb-bar{position:fixed;left:0;right:0;bottom:0;background:#14161f;display:flex;z-index:60;border-top:1px solid #2c3352;font-family:Georgia,serif;}.hb-bar a{flex:1;text-align:center;color:#b8b0a0;text-decoration:none;font-size:12.5px;padding:9px 2px 11px;line-height:1.4;}.hb-bar a .ic{display:block;margin:0 auto 2px;width:21px;height:21px;}.hb-bar a.on{color:#f0b95a;font-weight:bold;}body{padding-bottom:66px !important;}</style><div class="hb-bar"><a href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Home</a><a href="tastescout.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#14161f"/></svg>TasteScout</a><a href="whereup.html#travel-desk"><svg class="ic" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/></svg>Traveler</a><a href="whereup.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="currentColor"/><path d="M10 8.2l5 2.8-5 2.8z" fill="#14161f"/></svg>WhereUp</a><a class="on" href="profile.html"><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" fill="currentColor"/></svg>Profile</a></div>
+</body>
+</html>
